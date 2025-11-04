@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slope 1:1 Clone</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <!-- Slope Game Scripts -->
+  <script src="https://cdn.jsdelivr.net/gh/Bigfoot9999/Slope-Game/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/Bigfoot9999/Slope-Game/js/game.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/Bigfoot9999/Slope-Game/js/controls.js"></script>
+
+  <script>
+    // Force all asset paths to load from jsDelivr CDN
+    (function() {
+      const base = 'https://cdn.jsdelivr.net/gh/Bigfoot9999/Slope-Game/assets/';
+
+      if (THREE && THREE.TextureLoader) {
+        const oldLoad = THREE.TextureLoader.prototype.load;
+        THREE.TextureLoader.prototype.load = function(url, ...args) {
+          if (!url.startsWith('http')) url = base + url;
+          return oldLoad.call(this, url, ...args);
+        };
+      }
+
+      if (THREE && THREE.AudioLoader) {
+        const oldAudio = THREE.AudioLoader.prototype.load;
+        THREE.AudioLoader.prototype.load = function(url, ...args) {
+          if (!url.startsWith('http')) url = base + url;
+          return oldAudio.call(this, url, ...args);
+        };
+      }
+
+      window.ASSET_PATH = base;
+    })();
+
+    // Start the game
+    if (typeof startGame === 'function') startGame();
+  </script>
+</body>
+</html>
